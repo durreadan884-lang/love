@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f8dce6">
+  <title>For Wajeeha ♡</title>
+  <!-- Load Tailwind CSS for responsive layout & utility styling -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    /* Base reset and typography */
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      padding: 1.5rem;
+      overflow-x: hidden;
+      display: grid;
+      place-items: center;
+      font-family: Georgia, 'Times New Roman', serif;
+      color: #66394c;
+      background: linear-gradient(135deg, #fff7f4 0%, #f9e0e9 48%, #f3cbd9 100%);
+    }
+
+    /* Ambient blurred background glow circles */
+    .glow {
+      position: fixed;
+      width: 260px;
+      height: 260px;
+      border-radius: 50%;
+      filter: blur(55px);
+      opacity: 0.45;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .glow.one {
+      background: #f5b8cd;
+      top: -90px;
+      left: -80px;
+    }
+
+    .glow.two {
+      background: #ffffff;
+      right: -100px;
+      bottom: -90px;
+    }
+
+    /* Frosted glass main card */
+    .card {
+      position: relative;
+      z-index: 2;
+      width: min(100%, 560px);
+      min-height: 470px;
+      padding: 42px 30px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      border-radius: 30px;
+      background: rgba(255, 250, 249, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: 0 24px 80px rgba(142, 76, 101, 0.16);
+      animation: appear 0.8s ease both;
+    }
+
+    .eyebrow {
+      font-family: Arial, sans-serif;
+      font-size: 11px;
+      letter-spacing: 3.5px;
+      text-transform: uppercase;
+      color: #b77b91;
+    }
+
+    h1 {
+      font-size: clamp(34px, 8vw, 49px);
+      line-height: 1.15;
+      font-weight: normal;
+      margin: 16px 0 12px;
+    }
+
+    p {
+      font-size: 18px;
+      line-height: 1.75;
+      margin: 8px 0 22px;
+    }
+
+    /* Interactive buttons */
+    .btn-primary {
+      color: #ffffff;
+      background: linear-gradient(135deg, #c16d8b, #a94e73);
+      border: 0;
+      border-radius: 999px;
+      padding: 14px 30px;
+      font-size: 15px;
+      cursor: pointer;
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
+      box-shadow: 0 6px 18px rgba(169, 78, 115, 0.25);
+    }
+
+    .btn-secondary {
+      color: #805166;
+      background: #f4e5eb;
+      border: 0;
+      border-radius: 999px;
+      padding: 14px 30px;
+      font-size: 15px;
+      cursor: pointer;
+      transition: transform 0.22s ease, box-shadow 0.22s ease, background-color 0.22s ease;
+    }
+
+    .btn-primary:hover,
+    .btn-secondary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 22px rgba(165, 91, 119, 0.22);
+    }
+
+    .btn-primary:focus-visible,
+    .btn-secondary:focus-visible {
+      outline: 3px solid #d18aa5;
+      outline-offset: 4px;
+    }
+
+    /* Bouquet bloom styling */
+    .bouquet {
+      font-size: clamp(68px, 16vw, 94px);
+      margin: 18px 0;
+      filter: drop-shadow(0 8px 12px rgba(219, 166, 184, 0.4));
+      animation: bloom 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+      user-select: none;
+    }
+
+    /* Love note container */
+    .note {
+      text-align: left;
+      padding: 24px 25px;
+      border-radius: 20px;
+      background: linear-gradient(145deg, #fff4f6, #fffaf8);
+      border: 1px solid #f3dce4;
+      box-shadow: inset 0 1px #ffffff;
+    }
+
+    .note p {
+      font-size: 16px;
+      line-height: 1.85;
+      margin: 0 0 15px;
+    }
+
+    .note p:last-child {
+      margin-bottom: 0;
+    }
+
+    .signature {
+      margin-top: 22px;
+      color: #b4778d;
+      font-style: italic;
+      font-size: 16px;
+    }
+
+    .hint-text {
+      font-family: Arial, sans-serif;
+      font-size: 13px;
+      color: #a47788;
+      margin-top: 18px;
+      animation: appear 0.4s ease both;
+    }
+
+    /* Realistic swaying falling flower & petal element */
+    .floating-flower {
+      position: fixed;
+      z-index: 10;
+      top: -50px;
+      pointer-events: none;
+      opacity: 0;
+      user-select: none;
+      filter: drop-shadow(0 6px 8px rgba(142, 76, 101, 0.22));
+      animation: realisticFall ease-in-out forwards;
+    }
+
+    /* Keyframe animations */
+    @keyframes appear {
+      from {
+        opacity: 0;
+        transform: translateY(12px) scale(0.98);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @keyframes bloom {
+      0% {
+        opacity: 0;
+        transform: scale(0.55) rotate(-10deg);
+      }
+      70% {
+        transform: scale(1.08) rotate(3deg);
+      }
+      100% {
+        opacity: 1;
+        transform: scale(1) rotate(0deg);
+      }
+    }
+
+    @keyframes realisticFall {
+      0% {
+        transform: translateY(0) translateX(0) rotate(0deg) scale(0.85);
+        opacity: 0;
+      }
+      12% {
+        opacity: 0.95;
+      }
+      35% {
+        transform: translateY(35vh) translateX(38px) rotate(95deg) scale(1);
+      }
+      65% {
+        transform: translateY(70vh) translateX(-38px) rotate(215deg) scale(0.95);
+      }
+      88% {
+        opacity: 0.9;
+      }
+      100% {
+        transform: translateY(112vh) translateX(25px) rotate(345deg) scale(0.9);
+        opacity: 0;
+      }
+    }
+
+    /* Mobile responsiveness adjustments */
+    @media (max-width: 430px) {
+      body {
+        padding: 15px;
+      }
+      .card {
+        min-height: 440px;
+        padding: 32px 20px;
+      }
+      .note {
+        padding: 20px;
+      }
+      .note p {
+        font-size: 15px;
+      }
+    }
+
+    /* Respect reduced motion preferences */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Ambient soft background glows -->
+  <div class="glow one" aria-hidden="true"></div>
+  <div class="glow two" aria-hidden="true"></div>
+
+  <!-- Centered frosted glass card -->
+  <main class="card">
+    <!-- Screen 1: The Question -->
+    <section id="question" class="w-full flex flex-col items-center">
+      <div class="eyebrow">A little question for you</div>
+      <h1><strong class="font-bold">Wajeeha</strong> ♡</h1>
+      <p>
+        There is something my heart has been wanting to ask you…<br>
+        <strong>Do you love me?</strong>
+      </p>
+      <div class="flex flex-wrap justify-center gap-3.5 mt-2.5">
+        <button type="button" class="btn-primary" onclick="showBouquet()">Yes 💗</button>
+        <button type="button" class="btn-secondary" onclick="handleNo()">No</button>
+      </div>
+      <p id="hint" class="hint-text hidden" role="status" aria-live="polite">
+        Are you sure? Look into your heart one more time… 🌷
+      </p>
+    </section>
+
+    <!-- Screen 2: The Bouquet -->
+    <section id="bouquetScreen" class="w-full flex flex-col items-center hidden">
+      <div class="eyebrow">A little something, just for you</div>
+      <h1>You deserve all the flowers 🌸</h1>
+      <div class="bouquet" role="img" aria-label="A bouquet of flowers">💐</div>
+      <p>
+        A bouquet full of love for you, Wajeeha.<br>
+        Every petal carries a piece of my heart for you. ♡
+      </p>
+      <button type="button" class="btn-primary" onclick="showNote()">Read my love note ✉️</button>
+    </section>
+
+    <!-- Screen 3: The Love Note -->
+    <section id="noteScreen" class="w-full flex flex-col items-center hidden">
+      <div class="eyebrow">Straight from my heart</div>
+      <h1>My Dearest Wajeeha,</h1>
+      <div class="note w-full">
+        <p>From the moment you came into my life, everything has felt softer, brighter, and infinitely more meaningful. You are the first thought on my mind when I wake up and the sweetest feeling I carry with me all day.</p>
+        <p>I love the way your smile lights up my entire world, the sound of your voice, and the peace I feel just knowing you are mine. With you, even the simplest moments feel like magic.</p>
+        <p>I don't just love you for who you are; I love who I become when I am with you. You hold a place in my heart that no one else could ever touch.</p>
+        <p>Thank you for being my happiness, my favorite person, and my greatest blessing. I love you more than words could ever capture. ♡</p>
+      </div>
+      <div class="signature">Forever and always yours ♡</div>
+    </section>
+  </main>
+
+  <script>
+    // Track how many times 'No' is clicked to update romantic prompts
+    let noClicks = 0;
+
+    /**
+     * Switches visibility between screens smoothly and resets scroll position.
+     * @param {string} activeId - The ID of the section to display.
+     */
+    function showOnly(activeId) {
+      const sections = ['question', 'bouquetScreen', 'noteScreen'];
+      sections.forEach(sectionId => {
+        const el = document.getElementById(sectionId);
+        if (el) {
+          el.classList.toggle('hidden', sectionId !== activeId);
+        }
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    /**
+     * Handles clicks on the 'No' button by displaying playful, affectionate hints.
+     */
+    function handleNo() {
+      noClicks++;
+      const hint = document.getElementById('hint');
+      hint.classList.remove('hidden');
+
+      const messages = [
+        'Are you sure? Look into your heart one more time… 🌷',
+        'Are you really sure? My heart is waiting for you… ♡',
+        'Think again, Wajeeha… you know the answer is Yes 🌸',
+        'I’m not giving up that easily! Click Yes 💗'
+      ];
+
+      // Cycle through romantic prompts
+      const index = Math.min(noClicks - 1, messages.length - 1);
+      hint.textContent = messages[index];
+    }
+
+    /**
+     * Transitions to the Bouquet screen and triggers a burst of falling flowers.
+     */
+    function showBouquet() {
+      showOnly('bouquetScreen');
+      spawnFlowers(30);
+    }
+
+    /**
+     * Transitions to the Love Note screen and triggers another gentle shower of petals.
+     */
+    function showNote() {
+      showOnly('noteScreen');
+      spawnFlowers(24);
+    }
+
+    /**
+     * Creates and animates realistic swaying flowers and petals falling across the viewport.
+     * @param {number} count - Number of flowers/petals to spawn.
+     */
+    function spawnFlowers(count) {
+      try {
+        const flowers = ['🌹', '🌸', '🌺', '🌷', '💮', '🩷'];
+        for (let i = 0; i < count; i++) {
+          const el = document.createElement('span');
+          el.className = 'floating-flower';
+          el.setAttribute('aria-hidden', 'true');
+          el.textContent = flowers[Math.floor(Math.random() * flowers.length)];
+
+          // Randomize horizontal position and size for natural depth
+          el.style.left = (Math.random() * 94 + 2) + 'vw';
+          el.style.fontSize = (18 + Math.random() * 20) + 'px';
+
+          // Randomize fall speed and staggered start delay
+          const duration = 6 + Math.random() * 5;
+          const delay = Math.random() * 2.5;
+
+          el.style.animationDuration = duration + 's';
+          el.style.animationDelay = delay + 's';
+
+          document.body.appendChild(el);
+
+          // Clean up DOM elements after animation completes
+          setTimeout(() => {
+            if (el && el.parentNode) {
+              el.remove();
+            }
+          }, (duration + delay) * 1000 + 600);
+        }
+      } catch (err) {
+        console.error('Error spawning flower animation:', err);
+      }
+    }
+  </script>
+</body>
+</html>
